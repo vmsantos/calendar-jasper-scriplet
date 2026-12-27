@@ -3,6 +3,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import net.sf.jasperreports.engine.JRDefaultScriptlet;
+import net.sf.jasperreports.engine.JRScriptletException;
 
 public class CalendarScriptlet extends JRDefaultScriptlet {
 
@@ -22,6 +23,15 @@ public class CalendarScriptlet extends JRDefaultScriptlet {
         calendar = new GregorianCalendar();
         date = new Date();
         dateFormat = new SimpleDateFormat("MMMM yyyy");
+    }
+
+    // O JasperReports não chama os setters: o scriptlet é que busca os parâmetros do relatório.
+    // Sem isto, ano, mês e dia ficavam em 0.
+    @Override
+    public void beforeReportInit() throws JRScriptletException {
+        setYear((Integer) getParameterValue("ano"));
+        setMonth((Integer) getParameterValue("mês"));
+        setDayOfMonth((Integer) getParameterValue("diaDoMês"));
     }
 
     // Setter methods
